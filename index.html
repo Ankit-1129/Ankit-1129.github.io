@@ -1081,6 +1081,47 @@ html[data-design="cosmic"] .wstage.idle .wcore::before,html[data-design="cosmic"
 
 
 
+/* ---------- Universe page ---------- */
+.uni .pagehead p{max-width:34rem}
+.unistage{position:relative;margin:.5rem auto 3rem;max-width:1100px;transform:perspective(1300px) rotateX(var(--ty,0deg)) rotateY(var(--tx,0deg));transition:transform .5s ease}
+.unisvg{display:block;width:100%;height:auto;overflow:visible;font-family:var(--head)}
+.bgring circle{fill:none;stroke:rgba(var(--lr),.14);stroke-dasharray:2 11;transform-box:fill-box;transform-origin:center;animation:unispin 90s linear infinite}
+.bgring circle+circle{stroke:rgba(var(--lr),.09);animation-direction:reverse;animation-duration:140s}
+.ue .eb{fill:none;stroke:rgba(var(--lr),.3);stroke-width:1.5;stroke-dasharray:1;stroke-dashoffset:1;animation:unidraw 1.5s ease forwards;transition:stroke .3s,stroke-width .3s}
+.ue .ef{fill:none;stroke:rgba(var(--tr),.9);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:.006 .03;opacity:.5;animation:uniflow 4s linear infinite}
+.ue.on .eb{stroke:var(--amber);stroke-width:2.4}
+.ue.on .ef{stroke:var(--amber);opacity:1}
+.hl .ue:not(.on){opacity:.25}
+.pl{fill:var(--amber);filter:drop-shadow(0 0 6px var(--amber))}
+.un{cursor:pointer;outline:none;transition:opacity .3s}
+.hl .un:not(.lit){opacity:.35}
+.ng{animation:unifloat 6s ease-in-out infinite}
+.un .ha{fill:rgba(var(--tr),.1)}
+.un .rg{fill:none;stroke:rgba(var(--lr),.28);stroke-dasharray:3 6;transform-box:fill-box;transform-origin:center;animation:unispin 24s linear infinite}
+.un .bd{fill:rgba(var(--b2),.92);stroke:var(--teal);stroke-width:2;filter:drop-shadow(0 0 10px rgba(var(--tr),.6));transform-box:fill-box;transform-origin:center;transition:transform .3s,filter .3s}
+.un.ext .bd{stroke:var(--amber);filter:drop-shadow(0 0 10px rgba(246,199,107,.55))}
+.un:hover .bd,.un:focus-visible .bd,.un.lit .bd{transform:scale(1.18);filter:drop-shadow(0 0 18px var(--teal))}
+.un.ext:hover .bd,.un.ext:focus-visible .bd,.un.ext.lit .bd{filter:drop-shadow(0 0 18px var(--amber))}
+.un:focus-visible .rg{stroke:var(--amber)}
+.un.core .bd{stroke-width:2.6;fill:rgba(var(--c1),.95);animation:unicore 3.2s ease-in-out infinite}
+.un .mo{fill:var(--ink);font-weight:700;font-size:15px;text-anchor:middle}
+.un.core .mo{font-size:22px}
+.un .lb{fill:var(--ink);font-weight:700;font-size:16px;text-anchor:middle;paint-order:stroke;stroke:rgba(var(--b2),.9);stroke-width:4px}
+.un .cp{fill:var(--muted);font-size:12px;text-anchor:middle;paint-order:stroke;stroke:rgba(var(--b2),.9);stroke-width:3px}
+.pt .un .mo{font-size:22px}.pt .un.core .mo{font-size:30px}.pt .un .lb{font-size:24px}.pt .un .cp{font-size:17px}
+.unipick{position:absolute;z-index:3;transform:translate(-50%,28px);display:grid;gap:.4rem;min-width:13rem;padding:.8rem;border:1px solid rgba(var(--lr),.4);border-radius:14px;background:rgba(var(--b2),.95);box-shadow:0 18px 50px -12px var(--glow);animation:unipop .25s ease}
+.unipick[hidden]{display:none}
+.unipick b{font:600 .78rem var(--head);color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.unipick a{padding:.65rem .9rem;border-radius:10px;border:1px solid rgba(var(--lr),.25);color:var(--ink);text-decoration:none;font:600 .95rem var(--head)}
+.unipick a:hover,.unipick a:focus-visible{border-color:var(--amber);background:rgba(var(--tr),.12);outline:none}
+@keyframes unidraw{to{stroke-dashoffset:0}}
+@keyframes uniflow{to{stroke-dashoffset:-.036}}
+@keyframes unispin{to{transform:rotate(360deg)}}
+@keyframes unifloat{50%{transform:translateY(-6px)}}
+@keyframes unicore{50%{filter:drop-shadow(0 0 26px var(--teal))}}
+@keyframes unipop{from{opacity:0;transform:translate(-50%,16px)}}
+@media(prefers-reduced-motion:reduce){.ng,.un .rg,.bgring circle,.ue .ef,.un.core .bd{animation:none}.ue .eb{animation:none;stroke-dashoffset:0}.unistage{transition:none;transform:none}}
+
 /* ---------- polish ---------- */
 a,button,[role=button],summary{-webkit-tap-highlight-color:transparent}
 .pgin{animation:pgin .32s ease both}
@@ -1124,6 +1165,7 @@ function sideHtml(){
   var I=DATA.img||{};
   var ic=function(p){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>'};
   var items=[
+    ["universe","Universe","My whole world as one map",ic('<circle cx="12" cy="12" r="2"/><circle cx="5" cy="6" r="1.5"/><circle cx="19" cy="7" r="1.5"/><circle cx="17" cy="19" r="1.5"/><circle cx="6" cy="18" r="1.5"/><path d="M12 12 5 6M12 12l7-5M12 12l5 7M12 12l-6 6"/>')],
     ["dashboard","Stats","Live numbers from the essays",ic('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>')],
     ["vault","Time Vault","Old drafts of remastered essays",ic('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>')],
     ["ankit-sights","Ankit Sights","My gaming channel on YouTube",ic('<rect x="3" y="6" width="18" height="12" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/>')],
@@ -1333,7 +1375,7 @@ function homePage(){
     '<div class="wrap">'+introVideo()+'<section class="block rv"><h2>Recent essays</h2><p class="sub">Long-form pieces, each built around one question about how people behave.</p>'+essayGrid(DATA.essays.slice(0,3),"three")+
       (DATA.essays.length>3?'<p style="margin-top:1.5rem"><a href="#/essays">All '+DATA.essays.length+' essays</a></p>':'')+'</section>'+
     '<section class="block rv">'+bookBlock()+'</section>'+
-    '<section class="block rv"><h2>Follow along</h2><p class="sub">Essays, videos, drawings and more. Pick where you want to follow.</p><div class="btns"><a class="btn" href="#/follow">See follow options</a><a class="btn ghost" href="#/ankit-sights">Ankit Sights on YouTube</a></div></section>'+
+    '<section class="block rv"><h2>Follow along</h2><p class="sub">Essays, videos, drawings and more. Pick where you want to follow.</p><div class="btns"><a class="btn" href="#/universe">Explore the Universe</a><a class="btn ghost" href="#/follow">See follow options</a><a class="btn ghost" href="#/ankit-sights">Ankit Sights on YouTube</a></div></section>'+
     showcaseBlock()+'<section class="block rv"><div class="aboutgrid"><div><h2>About the writer</h2><p class="sub" style="margin-top:.6rem">'+esc(DATA.about.paras[0]||"")+'</p><p><a href="#/about">More about me</a> · <a href="#/letter">Read my letter</a></p></div>'+
       authorSlider('max-width:21rem')+'</div></section></div>';
 }
@@ -2970,6 +3012,7 @@ function initVault(){
 
 var PAGES={
   "vault":{title:"Time Vault — The Social Perspectives",html:vaultPage},
+  "universe":{title:"Universe — The Social Perspectives",html:universePage},
   "":{title:"THE SOCIAL PERSPECTIVES — Ankit Narayan Sharma",html:homePage},
   "essays":{title:"Essays — The Social Perspectives",html:essaysPage},
   "dashboard":{title:"Stats — The Social Perspectives",html:dashPage},
@@ -3011,6 +3054,80 @@ function initAuthorSlider(){
     if(!reduce){tm=setInterval(function(){if(!f.isConnected){clearInterval(tm);return}if(!paused&&!document.hidden)go(cur+1)},4500)}
   });
 }
+/* ---------- Universe page: every place my ideas live, as one clickable web ---------- */
+var uniCleanup=null;
+function uniData(){
+  var D=DATA,sc=((D.showcase||{}).items||[])[0]||{},ig=(D.follow||{}).instagrams||[],lt=(D.follow||{}).linktree||"https://linktr.ee/infoankitnarayan11",wp=(D.linkedin||{}).newsletter||(D.linkedin||{}).url||"#/linkedin";
+  var N=[
+    ["core","Ankit Narayan Sharma","The Social Perspectives","#/about","ANS",[500,320],[320,480]],
+    ["linkedin","LinkedIn","Ideas, work and journey",(D.linkedin||{}).url||"#/linkedin","in",[470,95],[210,95]],
+    ["newsletter","The Weekly Perspective","Weekly, on LinkedIn",wp,"WP",[690,50],[480,110]],
+    ["blogger","Blogger","Every essay, in full",D.blog,"B",[255,175],[120,270]],
+    ["sights","Ankit Sights","Gaming, edits, mindset","#/ankit-sights","AS",[745,175],[520,270]],
+    ["journal","The Journal","My stories in 3D",sc.u||"#/universe","J",[90,300],[80,455]],
+    ["youtube","YouTube","@TheAnkitSights",(D.sights||{}).url||"#/ankit-sights","\u25B6",[910,300],[560,455]],
+    ["essays","Essays","All "+D.essays.length+" pieces","#/essays","E",[270,470],[130,690]],
+    ["quiz","Quiz","Test what you read","#/quiz","?",[110,560],[110,905]],
+    ["book","The Art of Prioritizing","The book","#/prioritizing","Bk",[500,550],[320,830]],
+    ["instagram","Instagram","Choose an account","#/universe","IG",[730,470],[510,690]],
+    ["linktree","Linktree","All my links",lt,"LT",[905,540],[530,900]]
+  ];
+  var E=[["core","blogger"],["core","linkedin"],["core","sights"],["core","instagram"],["core","book"],["blogger","journal"],["blogger","essays"],["essays","quiz"],["sights","youtube"],["blogger","linkedin"],["linkedin","sights"],["instagram","youtube"],["essays","book"],["book","instagram"],["linkedin","newsletter"],["core","newsletter"],["core","linktree"],["instagram","linktree"]];
+  return {N:N,E:E,ig:ig};
+}
+function universePage(){return '<div class="wrap uni"><div class="pagehead"><h1>Universe</h1><p>Everywhere my ideas live, mapped as one web. Tap a star to travel there.</p></div><div class="unistage" id="unistage"></div></div>'}
+function uniBuild(st,U,port){
+  var vw=port?640:1000,vh=port?1000:640,ix=port?6:5,P={},d="",pl="";
+  U.N.forEach(function(n){P[n[0]]=n[ix]});
+  U.E.forEach(function(e,k){
+    var a=P[e[0]],b=P[e[1]],dx=b[0]-a[0],dy=b[1]-a[1],ln=Math.sqrt(dx*dx+dy*dy)||1,off=(k%2?1:-1)*ln*.12,
+        cx=(a[0]+b[0])/2-dy/ln*off,cy=(a[1]+b[1])/2+dx/ln*off,
+        p="M"+a[0]+" "+a[1]+"Q"+cx.toFixed(1)+" "+cy.toFixed(1)+" "+b[0]+" "+b[1];
+    d+='<g class="ue" data-a="'+e[0]+'" data-b="'+e[1]+'"><path class="eb" pathLength="1" d="'+p+'" style="animation-delay:'+(k*.08).toFixed(2)+'s"/><path class="ef" pathLength="1" d="'+p+'"/></g>';
+    if(!reduce)pl+='<circle class="pl" r="2.8"><animateMotion dur="'+(5+k%5*1.3).toFixed(1)+'s" begin="-'+(k*1.7%6).toFixed(1)+'s" repeatCount="indefinite" path="'+p+'"/></circle>';
+  });
+  var nodes=U.N.map(function(n,k){
+    var id=n[0],xy=P[id],core=id==="core",r=core?44:30,ext=/^https?:/.test(n[3]),at=ext?' target="_blank" rel="noopener"':(id==="instagram"?' role="button" aria-haspopup="true"':"");
+    return '<a class="un'+(core?" core":"")+(ext?" ext":"")+'" href="'+esc(n[3])+'"'+at+' data-id="'+id+'" aria-label="'+esc(n[1]+": "+n[2])+'" transform="translate('+xy[0]+' '+xy[1]+')"><g class="ng" style="animation-duration:'+(5+k%4)+'s;animation-delay:-'+(k*.7).toFixed(1)+'s"><circle class="ha" r="'+r*2+'"/><circle class="rg" r="'+Math.round(r*1.4)+'"/><circle class="bd" r="'+r+'"/><text class="mo" y="'+(core?8:6)+'">'+esc(n[4])+'</text><text class="lb" y="'+(r+24)+'">'+esc(n[1])+'</text><text class="cp" y="'+(r+42)+'">'+esc(n[2])+'</text></g></a>';
+  }).join("");
+  var c=P.core;
+  st.innerHTML='<svg class="unisvg'+(port?" pt":"")+'" viewBox="0 0 '+vw+' '+vh+'" role="group" aria-label="Map of everywhere Ankit publishes"><g class="bgring"><circle cx="'+c[0]+'" cy="'+c[1]+'" r="'+(port?250:230)+'"/><circle cx="'+c[0]+'" cy="'+c[1]+'" r="'+(port?390:350)+'"/></g>'+d+pl+nodes+'</svg><div class="unipick" id="unipick" hidden></div>';
+  st.dataset.port=port?"1":"0";
+}
+function uniPick(st,U){
+  var n=U.N.filter(function(x){return x[0]==="instagram"})[0],port=st.dataset.port==="1",xy=n[port?6:5],pk=st.querySelector("#unipick");
+  pk.innerHTML="<b>Which Instagram?</b>"+U.ig.map(function(a){return '<a href="'+esc(a.u)+'" target="_blank" rel="noopener">'+esc(a.h)+"</a>"}).join("");
+  pk.style.left=(xy[0]/(port?640:1000)*100)+"%";pk.style.top=(xy[1]/(port?1000:640)*100)+"%";pk.hidden=false;
+  var f=pk.querySelector("a");if(f)f.focus({preventScroll:true});
+}
+function initUniverse(){
+  var st=document.getElementById("unistage");if(!st)return;
+  var U=uniData(),cur=null;
+  function isPort(){return st.clientWidth<640}
+  function build(){cur=isPort();uniBuild(st,U,cur)}
+  build();
+  function onRes(){if(isPort()!==cur)build()}
+  function lit(id){
+    var svg=st.querySelector("svg");if(!svg)return;var set={};if(id)set[id]=1;
+    st.querySelectorAll(".ue").forEach(function(g){var on=!!id&&(g.dataset.a===id||g.dataset.b===id);g.classList.toggle("on",on);if(on){set[g.dataset.a]=1;set[g.dataset.b]=1}});
+    st.querySelectorAll(".un").forEach(function(a){a.classList.toggle("lit",!!id&&!!set[a.dataset.id])});
+    svg.classList.toggle("hl",!!id);
+  }
+  function over(e){var a=e.target.closest&&e.target.closest(".un");lit(a?a.dataset.id:null)}
+  function click(e){
+    var a=e.target.closest&&e.target.closest(".un");
+    if(a&&a.dataset.id==="instagram"){e.preventDefault();uniPick(st,U);return}
+    if(!(e.target.closest&&e.target.closest(".unipick"))){var pk=st.querySelector("#unipick");if(pk)pk.hidden=true}
+  }
+  function key(e){if(e.key!=="Escape")return;var pk=st.querySelector("#unipick");if(pk&&!pk.hidden){pk.hidden=true;var g=st.querySelector('.un[data-id="instagram"]');if(g)g.focus()}}
+  function move(e){if(reduce||e.pointerType==="touch")return;var r=st.getBoundingClientRect();st.style.setProperty("--tx",(((e.clientX-r.left)/r.width-.5)*6).toFixed(2)+"deg");st.style.setProperty("--ty",((.5-(e.clientY-r.top)/r.height)*5).toFixed(2)+"deg")}
+  function leave(){st.style.setProperty("--tx","0deg");st.style.setProperty("--ty","0deg");lit(null)}
+  st.addEventListener("pointerover",over);st.addEventListener("focusin",over);st.addEventListener("focusout",function(){lit(null)});
+  st.addEventListener("click",click);st.addEventListener("pointermove",move);st.addEventListener("pointerleave",leave);
+  document.addEventListener("keydown",key);window.addEventListener("resize",onRes);
+  uniCleanup=function(){document.removeEventListener("keydown",key);window.removeEventListener("resize",onRes)};
+}
+
 function render(){
   var key=(location.hash.replace(/^#\/?/,"")||"");if(key==="book")key="prioritizing";
   var readSlug=null;if(key.indexOf("read/")===0){readSlug=decodeURIComponent(key.slice(5));key="read"}
@@ -3021,6 +3138,7 @@ function render(){
   if(flipCleanup){flipCleanup();flipCleanup=null}
   if(cineCleanup){cineCleanup();cineCleanup=null}
   if(voyCleanup){voyCleanup();voyCleanup=null}
+  if(uniCleanup){uniCleanup();uniCleanup=null}
   closeCard();
   if(readerCleanup){readerCleanup();readerCleanup=null}
   document.body.classList.toggle("reading",key==="read");
@@ -3028,7 +3146,7 @@ function render(){
   if(key==="read"&&R.a&&document.getElementById("rart")){document.title=R.a.t+" — Reading mode"}
   document.title=page.title;
   document.querySelectorAll("nav.main a,.sidenav a.si,.dk a").forEach(function(a){if(a.dataset.route===(key==="quizrun"?"quiz":(key==="drawings"?"about":key)))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
-  window.scrollTo(0,0);startHero();initFlip();initCine();initVoyage();initFx();initMedia();initAuthorSlider();initVault();initWorlds();tuneImages();glLevel(key);if(key==="read")initReader();
+  window.scrollTo(0,0);startHero();initFlip();initCine();initVoyage();initFx();initMedia();initAuthorSlider();initVault();initWorlds();initUniverse();tuneImages();glLevel(key);if(key==="read")initReader();
 }
 document.getElementById("root").innerHTML=shell();
 window.addEventListener("hashchange",function(){render();document.getElementById("main").focus({preventScroll:true})});
