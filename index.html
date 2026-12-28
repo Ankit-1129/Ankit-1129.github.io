@@ -3280,4 +3280,6 @@ if(window.claude&&claude.use){
   claude.use("user").then(function(u){return u?u.isOwner():false}).then(function(own){canEdit=!!own;if(canEdit){var l=document.getElementById("editlink");if(l)l.hidden=false;if(location.hash==="#/edit")render()}}).catch(function(){});
   claude.use("artifact").then(function(a){artifactApi=a}).catch(function(){});
 }
-</script></body></html>
+</script><a id="evfab" href="#/event" hidden></a><style>#evfab{position:fixed;right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:30;padding:.75rem 1.1rem;border-radius:999px;background:#f0b94a;color:#161006;font:700 .9rem/1.2 system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.4);animation:evp 2s ease-in-out infinite}#evfab[hidden]{display:none}@keyframes evp{50%{transform:scale(1.07)}}@media (prefers-reduced-motion:reduce){#evfab{animation:none}}</style>
+<script>(function(){var b=document.getElementById("evfab");function u(){var h=location.hash,n=new Date(),s=new Date(2026,11,29),e=new Date(2027,0,1);b.hidden=!(h===""||h==="#/"||h==="#/home")||n>=e;b.textContent=n<s?"🎉 Event · 29 Dec":"🔴 Event is live"}addEventListener("hashchange",u);u();setInterval(u,60000)})()</script>
+</body></html>
